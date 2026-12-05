@@ -50,3 +50,25 @@ pytest
 CI and CodeQL run on every push and pull request. See
 [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance and
 [SECURITY.md](SECURITY.md) for the security policy.
+
+## What it flags
+
+Imports are scored against a severity catalogue grouped by abuse
+pattern:
+
+- **Injection:** cross-process memory allocation, writes, and remote
+  thread creation imports.
+- **Persistence:** registry writes, service creation, and scheduled-task
+  related imports.
+- **Credential access:** imports associated with reading credential
+  stores or process memory of security tools.
+- **Evasion:** dynamic resolution and anti-debug imports that suggest
+  the static table understates real behaviour.
+
+## Output
+
+Text output lists each flagged import with its DLL, function, severity,
+and the abuse pattern it matches. `--json` emits the same findings as
+structured records for pipeline use. The process exit code is non-zero
+when any high-severity import is present, zero otherwise, so a CI job
+can gate on it directly.
