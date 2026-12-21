@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pe-import-lens"
-version = "1.0.0"
+version = "1.0.1"
 description = "Dependency-free PE import-table triage for risky Windows API imports"
 requires-python = ">=3.10"
 
